@@ -1,0 +1,14 @@
+{
+  "name": "cstyle",
+  "version": "0.1.0",
+  "description": "A CSS design system built with Sass.",
+  "license": "AGPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cocell0/cstyle.git"
+  },
+  "sass": "index.scss",
+  "files": [
+    "*.scss"
+  ]
+}

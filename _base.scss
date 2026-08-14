@@ -1,0 +1,204 @@
+@use "tokens" as *;
+
+@mixin outline-animation {
+  outline: solid var(--colors_focus-outline);
+  animation: var(--animations_outline);
+  outline-offset: 2px;
+}
+
+@mixin hover {
+  @media (hover: hover) {
+    &:not(:disabled):hover {
+      @content;
+    }
+  }
+}
+
+@mixin motion {
+  @media (prefers-reduced-motion: no-preference) {
+    & {
+      @content;
+    }
+  }
+}
+
+@mixin blur {
+  :root:not([data-no-blur]) & {
+      @content;
+  }
+}
+
+@mixin controls_appearance {
+  --controls_hover: var(--colors_controls_hover);
+  --controls_active: var(--colors_controls_active);
+  box-sizing: border-box;
+  color: inherit;
+  font-family: inherit;
+  margin: 0;
+  min-height: var(--sizes_min-control);
+  height: var(--sizes_min-control);
+  min-width: var(--sizes_min-control);
+  width: auto;
+  cursor: unset;
+  outline: none;
+  border: none;
+  text-decoration: none;
+  background-color: transparent;
+  padding: .4rem;
+
+  &:not(:disabled) { cursor: pointer }
+  &:disabled {
+    opacity: .5;
+  }
+
+  border-radius: var(--rounding); // Clips the shape, which is restored by the `::before` element below
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}
+
+@mixin controls_interaction {
+  &:focus-visible {
+    @include outline-animation()
+  }
+  @include hover { background-color: var(--controls_hover) }
+  &:active:not(:disabled) { background-color: var(--controls_active) }
+}
+
+@mixin controls {
+  @include controls_appearance;
+  @include controls_interaction;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  color: inherit;
+  font-size: inherit;
+}
+
+:root {
+  user-select: none;
+  color-scheme: light dark;
+  interpolate-size: allow-keywords;
+  font-size: 18px;
+  font-family: system-ui;
+  background: var(--colors_surface);
+  color: #{ldo(.32, .98)};
+  accent-color: var(--primitive-colors_primary);
+  caret-color: var(--primitive-colors_primary);
+}
+
+::selection {
+  background-color: rldo(var(--primitive-colors_primary), .9, .6, .5);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0.8rem;
+  user-select: text;
+}
+
+pre,
+ul,
+ol,
+li,
+blockquote,
+figure,
+figcaption,
+dl,
+dd,
+dt,
+.selectable {
+  user-select: text;
+}
+
+@media (prefers-reduced-motion: reduced) {
+  @keyframes outline {
+    0% {
+      outline-width: 0;
+    }
+
+    50% {
+      outline-width: 8px;
+    }
+
+    100% {
+      outline-width: 3px;
+    }
+  }
+}
+
+:is(button, .button, select, option, input, a):focus-visible {
+  @include outline-animation();
+}
+
+button:not([disabled]),
+.button:not([disabled]),
+input:not([disabled]),
+optgroup:not([disabled]),
+select:not([disabled]),
+textarea:not([disabled]) {
+  color: inherit;
+}
+
+label {
+  cursor: pointer;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  border: 1px solid rldo(var(--colors_controls), .8, .3, .5);
+  border-radius: var(--rounding);
+  background: none;
+  padding: var(--spacing);
+}
+
+input,
+textarea,
+select {
+  outline: none;
+  min-height: var(--sizes_min-control);
+}
+
+input, select {
+  max-height: var(--sizes_min-control);
+}
+
+textarea {
+  resize: vertical;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+.icon {
+  font-weight: normal;
+  font-style: normal;
+  font-size: var(--sizes_min-icon);
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-flex;
+  width: var(--sizes_min-icon);
+  height: var(--sizes_min-icon);
+  overflow: hidden;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+}

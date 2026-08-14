@@ -1,0 +1,149 @@
+ // (/^\s*--([^\s:]+)\s*:/
+// EVERYTHING—except plurals—are nodes, separated by a single `_`.
+@use "sass:meta";
+@use "sass:map";
+@use "sass:string";
+@use "sass:list";
+
+@function ldo($argument-1, $argument-2: null, $alpha: null) {
+  @if meta.type-of($argument-1) == "map" {
+    $light: map-get($argument-1, light);
+    $dark: map-get($argument-1, dark);
+
+    $light-l: map-get($light, l);
+
+    @if map-has-key($light, c) {
+      $light-c: map-get($light, c);
+    } @else {
+      $light-c: var(--chroma);
+    }
+
+    @if map-has-key($light, h) {
+      $light-h: map-get($light, h);
+    } @else {
+      $light-h: var(--hues_surface);
+    }
+
+    @if $alpha != null {
+      $light-a: $alpha;
+    } @else if map-has-key($light, a) {
+      $light-a: map-get($light, a);
+    } @else {
+      $light-a: 1;
+    }
+
+    $dark-l: map-get($dark, l);
+
+    @if map-has-key($dark, c) {
+      $dark-c: map-get($dark, c);
+    } @else {
+      $dark-c: var(--chroma);
+    }
+
+    @if map-has-key($dark, h) {
+      $dark-h: map-get($dark, h);
+    } @else {
+      $dark-h: var(--hues_surface);
+    }
+
+    @if $alpha != null {
+      $dark-a: $alpha;
+    } @else if map-has-key($dark, a) {
+      $dark-a: map-get($dark, a);
+    } @else {
+      $dark-a: 1;
+    }
+
+    $light-color: oklch($light-l $light-c $light-h / $light-a);
+    $dark-color: oklch($dark-l $dark-c $dark-h / $dark-a);
+
+    @return light-dark($light-color, $dark-color);
+  } @else if $argument-2 != null {
+    $resolved-alpha: null;
+
+    @if $alpha != null {
+      $resolved-alpha: $alpha;
+    } @else {
+      $resolved-alpha: 1;
+    }
+
+    $light-color: oklch($argument-1 var(--chroma) var(--hues_surface) / $resolved-alpha);
+    $dark-color: oklch($argument-2 var(--chroma) var(--hues_surface) / $resolved-alpha);
+
+    @return light-dark($light-color, $dark-color);
+  } @else {
+    @error "Invalid arguments for light-dark-oklch";
+  }
+}
+
+@function rldo($color, $light-l, $dark-l, $light-a: 1, $dark-a: null) {
+  @if $dark-a == null {
+    $dark-a: $light-a;
+  }
+
+  $light-color: oklch(from $color $light-l c h / $light-a);
+  $dark-color: oklch(from $color $dark-l c h / $dark-a);
+
+  @return string.unquote(
+    "light-dark(#{$light-color}, #{$dark-color})"
+  );
+}
+
+:root {
+  --chroma: .012;
+  --hues_surface: 26;
+  --hues_accent: 294;
+
+  // # Animations
+  // Preconfigured animations that can be used throughout the application.
+  --animations_outline: outline .5s cubic-bezier(.2, 0, 0, 1) 1 forwards;
+
+  // # Sizes
+  // Atomic units of sizes. Does not follow a coherent pattern, even when including A–E scaling.
+  --sizes_min-control: 40px;
+  --sizes_min-icon: 32px;
+
+  // # Primitive Colors
+  // Atomic units of primitive colors that are used for the composition of other colors.
+  --primitive-colors_primary: oklch(.91 .08 320);
+
+  // # Colors
+  // Atomic units of colors that can be reused coherently.
+  --colors_focus-outline: light-dark(oklch(.64 .015 var(--hues_accent) / .5), oklch(.58 .01 var(--hues_accent) / .5));
+
+  --colors_controls: light-dark(
+    oklch(from var(--primitive-colors_primary) .95 .038 h / .5),
+    oklch(from var(--primitive-colors_primary) .25 .038 h / .5)
+  );
+  --colors_controls_hover: light-dark(
+    oklch(from var(--primitive-colors_primary) .85 .038 h / .5),
+    oklch(from var(--primitive-colors_primary) .35 .020 h / .5)
+  );
+  --colors_controls_active: light-dark(
+    oklch(from var(--primitive-colors_primary) .8 .038 h / .5),
+    oklch(from var(--primitive-colors_primary) .4 .020 h / .5)
+  );
+
+  --colors_controls_primary_text: light-dark(oklch(.56 .16 var(--hues_accent)), oklch(.75 .2 var(--hues_accent)));
+  --colors_controls_primary_text-disabled: light-dark(oklch(.56 .16 var(--hues_accent) / .5), oklch(.75 .2 var(--hues_accent) / .5));
+  --colors_controls_primary_outline: light-dark(oklch(.56 .16 var(--hues_accent) / .5), oklch(.75 .2 var(--hues_accent) / .5));
+  --colors_controls_primary_hover: light-dark(oklch(.9 .06 var(--hues_accent) / .5), oklch(.35 .05 var(--hues_accent) / .5));
+  --colors_controls_primary_active: light-dark(oklch(.87 .1 var(--hues_accent) / .5), oklch(.4 .06 var(--hues_accent) / .5));
+
+  --colors_controls_destructive_text: light-dark(oklch(.6 .2 26), oklch(.75 .2 26));
+  --colors_controls_destructive_text-disabled: light-dark(oklch(.6 .2 26 / .5), oklch(.75 .2 26 / .5));
+  --colors_controls_destructive_outline: light-dark(oklch(.6 .2 26 / .5), oklch(.75 .2 26 / .5));
+  --colors_controls_destructive_hover: light-dark(oklch(.9 .1 26 / .5), oklch(.35 .05 26 / .5));
+  --colors_controls_destructive_active: light-dark(oklch(.88 .15 26 / .5), oklch(.4 .06 26 / .5));
+
+  --colors_surface: light-dark(
+    oklch(from var(--primitive-colors_primary) .995 .012 h),
+    oklch(from var(--primitive-colors_primary) .20 .005 h)
+  );
+
+  // # Spacing
+  --spacing: .68rem;
+
+  // # Rounding
+  --rounding: min(max(calc(var(--sizes_min-control) / 2)), 20px);
+}

@@ -1,0 +1,145 @@
+@use "tokens" as *;
+@use "base" as *;
+
+button, .button {
+  @include controls;
+  font-weight: 500;
+  padding: .4rem .8rem;
+  gap: .2rem;
+  display: inline-flex;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  align-items: center;
+
+  &.button\:icon {
+    padding: .5rem .5rem;
+    max-height: var(--sizes_min-control);
+    max-width: var(--sizes_min-control);
+  }
+
+  &.button\:primary:not(:disabled) {
+    color: var(--colors_controls_primary_text);
+    outline-color: var(--colors_controls_primary_outline);
+    --controls_hover: var(--colors_controls_primary_hover);
+    --controls_active: var(--colors_controls_primary_active);
+  }
+  &.button\:primary:disabled { color: var(--colors_controls_primary_text-disabled) }
+
+  &.button\:destructive:not(:disabled) {
+    color: var(--colors_controls_destructive_text);
+    outline-color: var(--colors_controls_destructive_outline);
+    --controls_hover: var(--colors_controls_destructive_hover);
+    --controls_active: var(--colors_controls_destructive_active);
+  }
+  &.button\:destructive:disabled { color: var(--colors_controls_destructive_text-disabled) }
+}
+
+.switch {
+  @include controls_appearance;
+  cursor: unset;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  min-width: 52px;
+  max-width: 52px;
+  min-height: 32px;
+  max-height: 32px;
+  --colors_decoration: light-dark(oklch(.4 .025 var(--hues_surface) / .5), oklch(.9 .04 var(--hues_surface) / .5));
+
+
+  &:has(input:disabled) {
+    cursor: unset;
+    opacity: .5;
+  }
+
+  @media (hover: hover) {
+    &:has(input:disabled:hover) {
+      background-color: transparent;
+    }
+  }
+
+  input {
+    opacity: 0;
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    &:not(:disabled) { cursor: pointer }
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      top: 50%;
+      height: 40px;
+      transform: translateY(-50%);
+    }
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    border: 2px solid var(--colors_decoration);
+  }
+
+  &:has(input:checked)::after {
+    border-color: transparent;
+  }
+
+  &:has(input:focus-visible) { @include outline-animation }
+
+  .track {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .handle-container {
+      margin-left: 0px;
+      margin-right: 20px;
+      @include motion { transition: margin 300ms cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+      .handle {
+        display: block;
+        height: 16px;
+        width: 16px;
+        background: var(--colors_decoration);
+        border-radius: var(--sizes_min-control);
+        transform-origin: center center;
+
+        @include motion {
+          transition-property: height, width;
+          transition-duration: 250ms, 250ms;
+          transition-timing-function: cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1);
+        }
+      }
+    }
+  }
+
+  &:has(input:checked) .track .handle-container {
+    margin-left: 20px;
+    margin-right: 0px;
+  }
+
+  &:has(input:checked) .track .handle {
+    height: 22px;
+    width: 22px;
+    background-color: var(--colors_decoration);
+  }
+
+  &:has(input:checked:not(:disabled)) {
+    background-color: var(--colors_controls_active);
+  }
+
+  &:has(input:active:not(:disabled)) .track .handle {
+    height: 26px;
+    width: 26px;
+  }
+}

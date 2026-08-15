@@ -1,15 +1,18 @@
 @use "tokens" as *;
 @use "base" as *;
 
-.container {
-  margin-inline: auto;
-  padding-inline: var(--spacing);
-}
-
 .surface {
-  background: var(--colors_surface);
-  border-radius: var(--rounding);
-  padding: var(--spacing);
+  background: var(--colors_surface-A);
+  border-radius: var(--cc_rounding);
+  padding: var(--cc_spacing);
+
+  .surface {
+    border-radius: var(--cc_rounding);
+    background: var(--colors_surface-B);
+  }
+  &:has(> .surface) {
+    border-radius: var(--cc_rounding-A);
+  }
 }
 
 .stack {

@@ -100,7 +100,7 @@
 
   // # Sizes
   // Atomic units of sizes. Does not follow a coherent pattern, even when including A–E scaling.
-  --sizes_min-control: 40px;
+  --sizes_min-control: 48px;
   --sizes_min-icon: 32px;
 
   // # Primitive Colors
@@ -145,5 +145,10 @@
   --spacing: .68rem;
 
   // # Rounding
-  --rounding: min(max(calc(var(--sizes_min-control) / 2)), 20px);
+  --rounding: min(max(calc(var(--sizes_min-control) * .4)), 24px);
+
+  // # Concentric Corner (CC)
+  // Uniform rounding and visual *gap*
+  --cc_spacing: .5rem;
+  --cc_rounding: calc(var(--rounding) + var(--cc_spacing));
 }

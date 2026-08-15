@@ -93,7 +93,7 @@
 }
 
 ::selection {
-  background-color: rldo(var(--primitive-colors_primary), .9, .6, .5);
+  background-color: #{rldo(var(--primitive-colors_primary), .9, .6, .5)};
 }
 
 h1,
@@ -160,7 +160,7 @@ select,
 textarea {
   font-family: inherit;
   font-size: inherit;
-  border: 1px solid rldo(var(--colors_controls), .8, .3, .5);
+  border: 1px solid #{rldo(var(--colors_controls), .8, .3, .5)};
   border-radius: var(--rounding);
   background: none;
   padding: var(--spacing);
@@ -197,4 +197,7 @@ a {
   word-wrap: normal;
   direction: ltr;
   -webkit-font-smoothing: antialiased;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
 }

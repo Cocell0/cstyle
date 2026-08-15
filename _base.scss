@@ -173,10 +173,6 @@ select {
   min-height: var(--sizes_min-control);
 }
 
-input, select {
-  max-height: var(--sizes_min-control);
-}
-
 textarea {
   resize: vertical;
 }

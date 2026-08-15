@@ -1,0 +1,17 @@
+@media (pointer: coarse) {
+  * {
+    cursor: none !important;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    cursor: none;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    cursor: none;
+  }
+}
+
+*[hidden] {
+  display: none !important;
+}

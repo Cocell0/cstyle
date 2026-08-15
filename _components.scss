@@ -1,6 +1,32 @@
 @use "tokens" as *;
 @use "base" as *;
 
+.container {
+  margin-inline: auto;
+  padding-inline: var(--spacing);
+}
+
+.surface {
+  background: var(--colors_surface);
+  border-radius: var(--rounding);
+  padding: var(--spacing);
+}
+
+.stack {
+  --stack-gap: var(--spacing);
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap);
+}
+
+.cluster {
+  --cluster-gap: var(--spacing);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cluster-gap);
+}
+
 button, .button {
   @include controls;
   font-weight: 500;

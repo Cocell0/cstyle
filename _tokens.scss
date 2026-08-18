@@ -5,77 +5,6 @@
 @use "sass:string";
 @use "sass:list";
 
-@function ldo($argument-1, $argument-2: null, $alpha: null) {
-  @if meta.type-of($argument-1) == "map" {
-    $light: map-get($argument-1, light);
-    $dark: map-get($argument-1, dark);
-
-    $light-l: map-get($light, l);
-
-    @if map-has-key($light, c) {
-      $light-c: map-get($light, c);
-    } @else {
-      $light-c: var(--chroma);
-    }
-
-    @if map-has-key($light, h) {
-      $light-h: map-get($light, h);
-    } @else {
-      $light-h: var(--hues_surface);
-    }
-
-    @if $alpha != null {
-      $light-a: $alpha;
-    } @else if map-has-key($light, a) {
-      $light-a: map-get($light, a);
-    } @else {
-      $light-a: 1;
-    }
-
-    $dark-l: map-get($dark, l);
-
-    @if map-has-key($dark, c) {
-      $dark-c: map-get($dark, c);
-    } @else {
-      $dark-c: var(--chroma);
-    }
-
-    @if map-has-key($dark, h) {
-      $dark-h: map-get($dark, h);
-    } @else {
-      $dark-h: var(--hues_surface);
-    }
-
-    @if $alpha != null {
-      $dark-a: $alpha;
-    } @else if map-has-key($dark, a) {
-      $dark-a: map-get($dark, a);
-    } @else {
-      $dark-a: 1;
-    }
-
-    $light-color: oklch($light-l $light-c $light-h / $light-a);
-    $dark-color: oklch($dark-l $dark-c $dark-h / $dark-a);
-
-    @return light-dark($light-color, $dark-color);
-  } @else if $argument-2 != null {
-    $resolved-alpha: null;
-
-    @if $alpha != null {
-      $resolved-alpha: $alpha;
-    } @else {
-      $resolved-alpha: 1;
-    }
-
-    $light-color: oklch($argument-1 var(--chroma) var(--hues_surface) / $resolved-alpha);
-    $dark-color: oklch($argument-2 var(--chroma) var(--hues_surface) / $resolved-alpha);
-
-    @return light-dark($light-color, $dark-color);
-  } @else {
-    @error "Invalid arguments for light-dark-oklch";
-  }
-}
-
 @function rldo($color, $light-l, $dark-l, $light-a: 1, $dark-a: null) {
   @if $dark-a == null {
     $dark-a: $light-a;
@@ -90,9 +19,18 @@
 }
 
 :root {
-  --chroma: .012;
   --hues_surface: 26;
   --hues_accent: 294;
+
+  // # Primitive Colors
+  // Atomic units of primitive colors that are used for the composition of other colors.
+  --primitive-colors_primary: oklch(.91 .08 254);
+
+  // # Fonts
+  --fonts_heading: "Merienda", system-ui;
+  --fonts_body: "Lexend", system-ui;
+  --fonts_cursive: "Pacifico", cursive, system-ui;
+  --fonts_monospace: "Roboto Mono", monospace;
 
   // # Animations
   // Preconfigured animations that can be used throughout the application.
@@ -100,12 +38,8 @@
 
   // # Sizes
   // Atomic units of sizes. Does not follow a coherent pattern, even when including A–E scaling.
-  --sizes_min-control: 48px;
+  --sizes_min-control: 40px;
   --sizes_min-icon: 32px;
-
-  // # Primitive Colors
-  // Atomic units of primitive colors that are used for the composition of other colors.
-  --primitive-colors_primary: oklch(.91 .08 320);
 
   // # Colors
   // Atomic units of colors that can be reused coherently.
@@ -156,11 +90,11 @@
   --spacing: .68rem;
 
   // # Rounding
-  --rounding: min(max(calc(var(--sizes_min-control) * .4)), 20px);
+  --rounding: min(max(calc(var(--sizes_min-control) * .5)), 20px);
 
   // # Concentric Corner (CC)
   // Uniform rounding and visual *gap*
-  --cc_spacing: .5rem;
+  --cc_spacing: .75rem;
   --cc_rounding: calc(var(--rounding) + var(--cc_spacing));
   --cc_spacing-A: calc(var(--cc_spacing) * 2);
   --cc_rounding-A: calc(var(--rounding) + var(--cc_spacing-A));

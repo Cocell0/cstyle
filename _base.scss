@@ -84,27 +84,68 @@
   user-select: none;
   color-scheme: light dark;
   interpolate-size: allow-keywords;
-  font-size: 18px;
-  font-family: system-ui;
+  font-size: 16px;
+  font-family: var(--fonts_body);
   background: var(--colors_surface);
-  color: #{ldo(.32, .98)};
+  color: light-dark(
+    oklch(from var(--primitive-colors_primary) .32 .075 h),
+    oklch(from var(--primitive-colors_primary) .98 .075 h)
+  );
+  /* color: #{rldo(var(--primitive-colors_primary), .32, .98)}; */
   accent-color: var(--primitive-colors_primary);
   caret-color: var(--primitive-colors_primary);
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: unset;
+  height: 100%;
+  width: 100%;
+  overflow: auto;
 }
 
 ::selection {
   background-color: #{rldo(var(--primitive-colors_primary), .9, .6, .5)};
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p {
+h1, h2, h3, h4, h5, h6, p {
   margin-block: 0.8rem;
   user-select: text;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--fonts_heading);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.65rem;
+}
+
+.font\:heading {
+  font-family: var(--fonts_heading);
+}
+
+.font\:body {
+  font-family: var(--fonts_body);
+}
+
+.font\:cursive {
+  font-family: var(--fonts_cursive);
+}
+
+.font\:monospace {
+  font-family: var(--fonts_monospace);
 }
 
 pre,
@@ -119,6 +160,10 @@ dd,
 dt,
 .selectable {
   user-select: text;
+}
+
+.not-selectable {
+ user-select: none;
 }
 
 @media (prefers-reduced-motion: reduced) {
@@ -200,4 +245,10 @@ a {
   text-align: center;
   align-items: center;
   justify-content: center;
+}
+
+input[type="range"] {
+  padding: unset;
+  margin: unset;
+  border: unset;
 }

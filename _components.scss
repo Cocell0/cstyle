@@ -10,9 +10,6 @@
     border-radius: var(--cc_rounding);
     background: var(--colors_surface-B);
   }
-  &:has(> .surface) {
-    border-radius: var(--cc_rounding-A);
-  }
 }
 
 .stack {
@@ -62,6 +59,10 @@ button, .button {
     --controls_active: var(--colors_controls_destructive_active);
   }
   &.button\:destructive:disabled { color: var(--colors_controls_destructive_text-disabled) }
+
+  &.button\:large {
+    height: 80px;
+  }
 }
 
 .switch {

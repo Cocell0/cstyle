@@ -51,7 +51,8 @@
     opacity: .5;
   }
 
-  border-radius: var(--rounding); // Clips the shape, which is restored by the `::before` element below
+  // Clips the shape, which is restored by the `::before` element below
+  border-radius: var(--rounding);
   &::before {
     content: '';
     position: absolute;
@@ -121,7 +122,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
-  font-size: 2.5rem;
+  font-size: 2.25rem;
 }
 
 h2 {

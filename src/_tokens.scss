@@ -75,19 +75,21 @@
     oklch(from var(--primitive-colors_primary) .20 .005 h)
   );
 
-  --colors_surface-A: light-dark(
+  --colors_surface-a: light-dark(
     oklch(from var(--primitive-colors_primary) .965 .02 h),
     oklch(from var(--primitive-colors_primary) .3 .006 h)
   );
 
-  --colors_surface-B: light-dark(
+  --colors_surface-b: light-dark(
     oklch(from var(--primitive-colors_primary) .92 .02 h),
     oklch(from var(--primitive-colors_primary) .26 .006 h)
   );
 
 
   // # Spacing
-  --spacing: .68rem;
+  --spacing: .25rem;
+  --spacing-a: calc(var(--spacing) * 2);
+  --spacing-b: calc(var(--spacing-a) * 2);
 
   // # Rounding
   --rounding: min(max(calc(var(--sizes_min-control) * .5)), 20px);
@@ -96,6 +98,6 @@
   // Uniform rounding and visual *gap*
   --cc_spacing: .75rem;
   --cc_rounding: calc(var(--rounding) + var(--cc_spacing));
-  --cc_spacing-A: calc(var(--cc_spacing) * 2);
-  --cc_rounding-A: calc(var(--rounding) + var(--cc_spacing-A));
+  --cc_spacing-a: calc(var(--cc_spacing) * 2);
+  --cc_rounding-a: calc(var(--rounding) + var(--cc_spacing-a));
 }

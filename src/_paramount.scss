@@ -1,6 +1,7 @@
-@media (pointer: coarse) {
+@media (pointer: coarse) and (not (any-pointer: fine)) {
   * {
-    cursor: none !important;
+    cursor: default !important;
+    -webkit-tap-highlight-color: transparent;
   }
 
   input[type="range"]::-webkit-slider-thumb {

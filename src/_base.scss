@@ -167,7 +167,7 @@ dt,
  user-select: none;
 }
 
-@media (prefers-reduced-motion: reduced) {
+@media (prefers-reduced-motion: no-preference) {
   @keyframes outline {
     0% {
       outline-width: 0;

@@ -92,7 +92,7 @@
   --spacing-b: calc(var(--spacing-a) * 2);
 
   // # Rounding
-  --rounding: min(max(calc(var(--sizes_min-control) * .5)), 20px);
+  --rounding: min(calc(var(--sizes_min-control) * .5), 20px);
 
   // # Concentric Corner (CC)
   // Uniform rounding and visual *gap*

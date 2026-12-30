@@ -1,6 +1,5 @@
 @use "sass:meta";
 @use "sass:map";
-@use "sass:string";
 @use "sass:list";
 
 @function rldo($color, $light-l, $dark-l, $light-a: 1, $dark-a: null) {
@@ -11,9 +10,7 @@
   $light-color: oklch(from $color $light-l c h / $light-a);
   $dark-color: oklch(from $color $dark-l c h / $dark-a);
 
-  @return string.unquote(
-    "light-dark(#{$light-color}, #{$dark-color})"
-  );
+  @return "light-dark(#{$light-color}, #{$dark-color})";
 }
 
 :root {

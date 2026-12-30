@@ -1,14 +1,32 @@
 {
-  "name": "cstyle",
-  "version": "0.1.0",
-  "description": "A CSS design system built with Sass.",
-  "license": "AGPL-3.0",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Cocell0/cstyle.git"
-  },
-  "sass": "index.scss",
-  "files": [
-    "*.scss"
-  ]
+	"name": "cstyle",
+	"version": "0.1.0-alpha.1",
+	"description": "A CSS design system built with Sass.",
+	"license": "AGPL-3.0-only",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Cocell0/cstyle.git"
+	},
+	"sass": "index.scss",
+	"style": "dist/index.css",
+	"jsdelivr": "dist/index.css",
+	"files": [
+		"index.scss",
+		"src",
+		"dist"
+	],
+	"exports": {
+		".": {
+			"sass": "./index.scss",
+			"default": "./dist/index.css"
+		},
+		"./css": "./dist/index.css",
+		"./src/*": "./src/*"
+	},
+	"scripts": {
+		"prepack": "sass index.scss dist/index.css --no-source-map"
+	},
+	"devDependencies": {
+		"sass": "^2.3.0"
+	}
 }

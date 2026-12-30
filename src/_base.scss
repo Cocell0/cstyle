@@ -48,7 +48,7 @@
 
   &:not(:disabled) { cursor: pointer }
   &:disabled {
-    opacity: .5;
+    opacity: .75;
   }
 
   // Clips the shape, which is restored by the `::before` element below
@@ -79,6 +79,10 @@
   box-sizing: border-box;
   color: inherit;
   font-size: inherit;
+}
+
+small, sup, sub {
+  font-size: smaller;
 }
 
 :root {
@@ -183,7 +187,7 @@ dt,
   }
 }
 
-:is(button, .button, select, option, input, a):focus-visible {
+:is(button, .button, select, option, input, a, textarea):focus-visible {
   @include outline-animation();
 }
 

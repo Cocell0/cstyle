@@ -5,7 +5,7 @@ Primitive Sass/CSS layer: design tokens, base styles and a few components to bui
 ## Install
 
 ```sh
-npm install @cocell0/cstyle@alpha
+npm install @cocell/cstyle@alpha
 ```
 
 Sass (compile with `--pkg-importer=node`):
@@ -17,7 +17,7 @@ Sass (compile with `--pkg-importer=node`):
 Compiled CSS, without a build step:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@cocell0/cstyle@0.1.0-alpha.1/dist/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@cocell/cstyle@0.1.0-alpha.1/dist/index.css">
 ```
 
 ## License

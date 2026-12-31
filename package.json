@@ -1,5 +1,5 @@
 {
-	"name": "cstyle",
+	"name": "@cocell/cstyle",
 	"version": "0.1.0-alpha.1",
 	"description": "A CSS design system built with Sass.",
 	"license": "AGPL-3.0-only",
@@ -21,6 +21,8 @@
 			"default": "./dist/index.css"
 		},
 		"./css": "./dist/index.css",
+		"./index.css": "./dist/index.css",
+		"./index.scss": "./index.scss",
 		"./src/*": "./src/*"
 	},
 	"scripts": {

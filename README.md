@@ -11,7 +11,7 @@ npm install @cocell/cstyle@alpha
 Sass (compile with `--pkg-importer=node`):
 
 ```scss
-@use "pkg:@cocell0/cstyle";
+@use "pkg:@cocell/cstyle";
 ```
 
 Compiled CSS, without a build step:
